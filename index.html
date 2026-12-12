@@ -1,20 +1,346 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rebecca Ma</title>
-    <meta name="description" content="ML researcher and engineer. NLP, fairness, interpretability." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/assets/index-Cu0v4kM7.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-4ccWWiJe.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rebecca Ma</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/500-italic.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" />
+<style>
+  :root {
+    --accent: oklch(0.58 0.04 145);
+    --ink: oklch(0.22 0.01 80);
+    --dim: oklch(0.48 0.01 80);
+    --paper: oklch(0.985 0.005 85);
+    --rule: oklch(0.90 0.01 80);
+    --sage-wash: oklch(0.965 0.01 145);
+    --sage-edge: oklch(0.9 0.02 145);
+    --body: 'Source Serif 4', Georgia, serif;
+    --display: 'EB Garamond', 'Source Serif 4', serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--body); font-size: 16px; line-height: 1.62; letter-spacing: 0.005em;
+    color: var(--ink); background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .column { max-width: 640px; margin: 0 auto; padding: 96px 40px 120px; }
+
+  /* sage underline that draws in on hover */
+  .ul {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0% 1.5px; background-position: 0 100%; background-repeat: no-repeat;
+    transition: background-size 0.32s var(--ease); padding-bottom: 1px;
+  }
+  .ul:hover, .ul:focus-visible { background-size: 100% 1.5px; }
+
+  /* header */
+  .wordmark { font-family: var(--display); font-weight: 500; font-style: italic; font-size: 34px; letter-spacing: -0.01em; display: block; }
+  .smallcaps { font-variant: small-caps; letter-spacing: 0.08em; }
+  .tagline { font-size: 13px; color: var(--dim); margin-top: 8px; }
+  .tagline .dot { color: var(--accent); }
+  .links { display: flex; gap: 22px; flex-wrap: wrap; }
+  #header-links { margin-top: 22px; font-size: 14px; color: var(--dim); }
+  header { margin-bottom: 56px; }
+
+  /* chat */
+  .turn { margin-bottom: 40px; animation: rise 0.45s var(--ease) both; }
+  .prompt { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+  .prompt span {
+    font-family: var(--mono); font-size: 13px; background: var(--sage-wash);
+    border: 1px solid var(--sage-edge); border-radius: 14px 14px 3px 14px; padding: 6px 13px; max-width: 80%;
+  }
+  .answer { min-height: 26px; cursor: default; }
+  .answer p { margin-bottom: 14px; }
+  .answer p:last-child { margin-bottom: 0; }
+  .tok { border-radius: 2px; animation: tok 1s ease-out both; }
+  .caret {
+    display: inline-block; width: 7px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em;
+    background: var(--accent); opacity: 0.7; animation: blink 0.9s steps(1) infinite;
+  }
+  .thinking { display: flex; gap: 5px; padding: 10px 0; }
+  .thinking span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: think 1s ease-in-out infinite; }
+  .thinking span:nth-child(2) { animation-delay: 0.15s; }
+  .thinking span:nth-child(3) { animation-delay: 0.3s; }
+
+  .projects { margin-top: 16px; }
+  .proj {
+    padding: 20px 0; border-top: 1px solid var(--rule); animation: rise 0.5s var(--ease) both;
+  }
+  .proj:last-child { border-bottom: 1px solid var(--rule); }
+  .proj-title { font-size: 18px; font-weight: 500; }
+  .proj-meta { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .proj-body { color: var(--dim); font-size: 15px; margin-top: 8px; max-width: 58ch; }
+  .proj-links { display: flex; gap: 18px; margin-top: 8px; font-size: 13px; }
+  .fade { animation: rise 0.45s var(--ease) both; margin-top: 14px; }
+
+  .ask {
+    margin-top: 8px; padding-top: 24px;
+    opacity: 0; transform: translateY(6px); pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s var(--ease);
+  }
+  .ask.ready { opacity: 1; transform: none; pointer-events: auto; }
+  .ask-label { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--mono); font-size: 13px; color: var(--ink); background: transparent;
+    border: 1px solid var(--rule); border-radius: 14px; padding: 6px 13px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, opacity 0.2s;
+  }
+  .chip:hover:not(:disabled), .chip:focus-visible { border-color: var(--accent); background: var(--sage-wash); outline: none; }
+  .chip:disabled { opacity: 0.45; cursor: default; }
+
+  footer {
+    margin-top: 80px; font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .mono { font-family: var(--mono); font-size: 11px; font-variant: normal; letter-spacing: 0; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @keyframes tok { from { background: oklch(0.88 0.05 145 / 0.55); } to { background: transparent; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes think { 0%,100% { opacity: .25; transform: none; } 50% { opacity: .9; transform: translateY(-2px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tok, .turn, .proj, .fade { animation: none; }
+    .ask { transition: none; }
+  }
+  @media (max-width: 680px) {
+    .column { padding: 60px 24px 80px; }
+    .prompt span { max-width: 90%; }
+  }
+</style>
+</head>
+<body>
+<div class="column">
+  <header>
+    <span class="wordmark">rebecca ma</span>
+    <div class="tagline smallcaps">model behavior <span class="dot">·</span> interpretability <span class="dot">·</span> evaluation</div>
+    <div class="links smallcaps" id="header-links"></div>
+  </header>
+
+  <section id="chat" role="log" aria-label="conversation"></section>
+  <div class="ask" id="ask"></div>
+
+  <footer class="smallcaps">
+    <span>last updated in dec</span>
+    <span class="mono">© 2026 rebecca ma</span>
+  </footer>
+</div>
+
+<script>
+// ─── Content ────────────────────────────────────────────────────────────────
+const LINKS = [
+  { label: 'email', href: 'mailto:rebeccama1819@gmail.com' },
+  // { label: 'github', href: 'https://github.com/bekahma' },
+  // add once you have them:
+  // { label: 'scholar', href: '...' },
+  { label: 'linkedin', href: 'https://www.linkedin.com/in/r-ma/' },
+];
+
+const OPENING = [
+  {
+    prompt: 'hi! who are you?',
+    blocks: [
+      { p: ["hi, i'm rebecca! i'm a machine learning engineer at geomate, building agentic systems that generate test scenarios for self-driving software."] },
+      { p: ["i'm most interested in what's actually going on inside the systems we build and how we can effectively evaluate models. i got into it through ai safety research during my master's at uwaterloo, working on llm auditing, fairness and interpretability."] },
+    ],
+  },
+  {
+    prompt: 'what have you worked on?',
+    blocks: [
+      { p: ['a couple of things:'] },
+      { projects: [
+        {
+          title: 'say it another way (augment)',
+          meta: 'eacl 2026 oral· co-first author · llm evaluation',
+          body: "most llm benchmarks are written in one standard style of english, which leaves out how many people actually ask questions. we built a framework that generates controlled, linguistically grounded rewrites of a prompt, so when a model's behavior shifts, you can trace it to a specific feature of language and see which users it affects.",
+          links: [
+            { label: 'paper ↗', href: 'https://aclanthology.org/2026.eacl-long.67/' },
+            //{ label: 'arxiv ↗', href: 'https://arxiv.org/abs/2505.03563' },
+          ],
+        },
+        {
+          title: 'agentic scenario generation for ad/adas testing',
+          meta: 'geomate · agents · autonomous vehicles',
+          body: "a system that uses llm agents to turn natural-language requests into industry-standard openscenario files. the core challenge is precision; each file follows a strict specification and has to accurately describe road geometry, timing and vehicle motion, while capturing the intent of the request. we developed rigorous quality assurance tools to make sure every scenario meets that bar.",
+          links: [],
+        },
+      ] },
+    ],
+  },
+];
+
+const SUGGESTIONS = [
+  {
+    prompt: 'what are you up to right now?',
+    blocks: [
+      { p: ['outside of work: learning computational biology as a side quest, building a silly side project, and fighting the winter hibernation.'] },
+      { p: ['currently reading scaling monosemanticity (again) and the agi chronicles.'] },
+    ],
+  },
+  {
+    prompt: "what's on your mind lately?",
+    blocks: [
+      { p: ['how far we can trust llm judges, especially for grading agents on open-ended tasks that are hard to measure with a clean metric. i have also been thinking about how to lean on ai at work to move faster while still understanding everything it produces.'] },
+      //{ p: ['on the interpretability side: how models represent dialect internally, and whether that representation is where stereotyped outputs come from.'] },
+    ],
+  },
+  {
+    prompt: 'what kinds of problems do you like?',
+    blocks: [
+      { p: ['i do not have a good answer for this yet. but there is a specific feeling i get when i read a new paper or piece of news and think "oh, that is clever." i am chasing more of that feeling.'] },
+    ],
+  },
+  {
+    prompt: 'how can i reach you?',
+    blocks: [
+      { p: ['email is best: ', { text: 'rebeccama1819@gmail.com', href: 'mailto:rebeccama1819@gmail.com' }, ". always happy to talk evals, agents, interpretability, or whatever you're working on."] },
+      //{ links: true },
+    ],
+  },
+];
+
+// ─── Helpers ────────────────────────────────────────────────────────────────
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function linkRow() {
+  const row = el('div', 'links');
+  LINKS.forEach((l) => {
+    const a = el('a', 'ul', l.label); a.href = l.href;
+    if (!l.href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
+    row.appendChild(a);
+  });
+  return row;
+}
+
+// fake tokenizer: words, with long words split into sub-word chunks
+function tokenize(text) {
+  const out = [];
+  for (const word of text.match(/\s*\S+\s*/g) || []) {
+    const core = word.trim();
+    if (core.length <= 7) { out.push(word); continue; }
+    const size = Math.ceil(word.length / Math.ceil(core.length / 6));
+    for (let i = 0; i < word.length; i += size) out.push(word.slice(i, i + size));
+  }
+  return out;
+}
+
+function projectCard(it) {
+  const card = el('div', 'proj');
+  const left = el('div');
+  left.appendChild(el('div', 'proj-title', it.title));
+  left.appendChild(el('div', 'proj-meta smallcaps', it.meta));
+  left.appendChild(el('p', 'proj-body', it.body));
+  if (it.links.length) {
+    const lr = el('div', 'proj-links smallcaps');
+    it.links.forEach((l) => { const a = el('a', 'ul', l.label); a.href = l.href; a.target = '_blank'; a.rel = 'noopener'; lr.appendChild(a); });
+    left.appendChild(lr);
+  }
+  card.appendChild(left);
+  return card;
+}
+
+// ─── Play one turn ──────────────────────────────────────────────────────────
+async function playTurn(turn, animate) {
+  const chat = document.getElementById('chat');
+  const t = el('div', 'turn');
+  const pr = el('div', 'prompt'); pr.appendChild(el('span', null)).textContent = turn.prompt;
+  t.appendChild(pr);
+
+  const answer = el('div', 'answer');
+  const sr = el('div', 'sr-only');
+  sr.textContent = turn.blocks.map((b) => b.p ? b.p.map((s) => typeof s === 'string' ? s : s.text).join('')
+    : b.projects ? b.projects.map((p) => `${p.title}. ${p.meta}. ${p.body}`).join(' ') : '').join(' ');
+  const vis = el('div'); vis.setAttribute('aria-hidden', 'true');
+  answer.append(sr, vis);
+  t.appendChild(answer);
+  chat.appendChild(t);
+
+  let skip = !animate;
+  answer.addEventListener('click', () => { skip = true; });
+  const wait = async (ms) => { if (!skip) await sleep(ms); };
+
+  if (!skip) {
+    const th = el('div', 'thinking', '<span></span><span></span><span></span>');
+    vis.appendChild(th);
+    await wait(650);
+    th.remove();
+  }
+
+  const caret = el('span', 'caret');
+  for (const b of turn.blocks) {
+    if (b.p) {
+      const p = el('p'); vis.appendChild(p);
+      for (const seg of b.p) {
+        let target = p;
+        const text = typeof seg === 'string' ? seg : seg.text;
+        if (typeof seg !== 'string') { target = el('a', 'ul'); target.href = seg.href; p.appendChild(target); }
+        for (const tok of tokenize(text)) {
+          const s = el('span', skip ? null : 'tok'); s.textContent = tok;
+          target.appendChild(s);
+          if (!skip) { p.appendChild(caret); await wait(14 + Math.random() * 26); }
+        }
+      }
+    } else if (b.projects) {
+      const wrap = el('div', 'projects'); vis.appendChild(wrap);
+      for (const it of b.projects) { await wait(320); wrap.appendChild(projectCard(it)); }
+    } else if (b.links) {
+      await wait(200);
+      const f = el('div', 'fade'); f.appendChild(linkRow()); vis.appendChild(f);
+    }
+  }
+  caret.remove();
+}
+
+// ─── Suggested prompts ──────────────────────────────────────────────────────
+const asked = new Set();
+let busy = false;
+
+function renderAsk() {
+  const ask = document.getElementById('ask');
+  ask.innerHTML = '';
+  const left = SUGGESTIONS.filter((s) => !asked.has(s));
+  if (!left.length) {
+    ask.appendChild(el('div', 'ask-label', "that's everything for now. the rest is better over email :)"));
+    return;
+  }
+  ask.appendChild(el('div', 'ask-label', 'ask something else'));
+  const chips = el('div', 'chips');
+  left.forEach((s) => {
+    const b = el('button', 'chip'); b.textContent = s.prompt; b.disabled = busy;
+    b.onclick = async () => {
+      if (busy) return;
+      busy = true; asked.add(s); renderAsk();
+      ask.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      await playTurn(s, !reduced);
+      busy = false; renderAsk();
+    };
+    chips.appendChild(b);
+  });
+  ask.appendChild(chips);
+}
+
+// ─── Start ──────────────────────────────────────────────────────────────────
+document.getElementById('header-links').appendChild(linkRow());
+(async () => {
+  for (let i = 0; i < OPENING.length; i++) {
+    await playTurn(OPENING[i], !reduced);
+    if (i < OPENING.length - 1 && !reduced) await sleep(450);
+  }
+  renderAsk();
+  document.getElementById('ask').classList.add('ready');
+})();
+</script>
+</body>
 </html>
