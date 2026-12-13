@@ -162,7 +162,7 @@ const OPENING = [
         {
           title: 'say it another way (augment)',
           meta: 'eacl 2026 oral· co-first author · llm evaluation',
-          body: "most llm benchmarks are written in one standard style of english, which leaves out how many people actually ask questions. we built a framework that generates controlled, linguistically grounded rewrites of a prompt, so when a model's behavior shifts, you can trace it to a specific feature of language and see which users it affects.",
+          body: "most llm benchmarks use one standard style of english, which misses how many people actually ask questions. our framework rewrites prompts in controlled, linguistically grounded ways, tracing changes in model behavior to specific language features and the users they affect.",
           links: [
             { label: 'paper ↗', href: 'https://aclanthology.org/2026.eacl-long.67/' },
             //{ label: 'arxiv ↗', href: 'https://arxiv.org/abs/2505.03563' },
@@ -171,7 +171,7 @@ const OPENING = [
         {
           title: 'agentic scenario generation for ad/adas testing',
           meta: 'geomate · agents · autonomous vehicles',
-          body: "a system that uses llm agents to turn natural-language requests into industry-standard openscenario files. the core challenge is precision; each file follows a strict specification and has to accurately describe road geometry, timing and vehicle motion, while capturing the intent of the request. we developed rigorous quality assurance tools to make sure every scenario meets that bar.",
+          body: "a system that uses llm agents to turn natural-language requests into a fully specified openscenario file, the industry standard for testing autonomous vehicles. rigorous quality assurance tools validate every scenario in road geometry, timing, and vehicle dynamics.",
           links: [],
         },
       ] },
@@ -183,28 +183,29 @@ const SUGGESTIONS = [
   {
     prompt: 'what are you up to right now?',
     blocks: [
-      { p: ['outside of work: learning computational biology as a side quest, building a silly side project, and fighting the winter hibernation.'] },
-      { p: ['currently reading scaling monosemanticity (again) and the agi chronicles.'] },
+      { p: ["outside of work: learning computational biology as a side quest, building a silly little app, and fighting the winter hibernation urge."] },
+      { p: ["currently reading scaling monosemanticity (again) and the agi chronicles."] },
     ],
   },
   {
     prompt: "what's on your mind lately?",
     blocks: [
-      { p: ['how far we can trust llm judges, especially for grading agents on open-ended tasks that are hard to measure with a clean metric. i have also been thinking about how to lean on ai at work to move faster while still understanding everything it produces.'] },
+      { p: ["how much we can trust llm judges, especially for grading agents on open-ended tasks that are hard to measure with a clean metric. also thinking about how to use ai at work to move faster and still understand everything it produces."] },
       //{ p: ['on the interpretability side: how models represent dialect internally, and whether that representation is where stereotyped outputs come from.'] },
     ],
   },
   {
     prompt: 'what kinds of problems do you like?',
     blocks: [
-      { p: ['i do not have a good answer for this yet. but there is a specific feeling i get when i read a new paper or piece of news and think "oh, that is clever." i am chasing more of that feeling.'] },
+      { p: ["i don't have a good answer for this yet. but there's a specific feeling i get when i read a new paper or piece of news and think 'oh, that's clever.' i'm chasing more of that feeling with my own work."] },
     ],
   },
   {
     prompt: 'how can i reach you?',
     blocks: [
-      { p: ['email is best: ', { text: 'rebeccama1819@gmail.com', href: 'mailto:rebeccama1819@gmail.com' }, ". always happy to talk evals, agents, interpretability, or whatever you're working on."] },
-      //{ links: true },
+      //{ p: ['email is best: ', { text: 'rebeccama1819@gmail.com', href: 'mailto:rebeccama1819@gmail.com' }, ". always happy to talk evals, agents, interpretability, or whatever you're working on."] },
+      { p: ["email or linkedin. always happy to talk evals, agents and interpretability, or just bounce ideas around."] },
+      { links: true },
     ],
   },
 ];
